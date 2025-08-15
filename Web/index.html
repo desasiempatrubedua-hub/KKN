@@ -1,0 +1,370 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Data Statistik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Georgia&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: "Georgia", serif;
+    }
+    /* Chart container */
+    .axis-container {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 2rem; /* increased gap for better spacing */
+      height: 10rem; /* taller for better bar proportions */
+      padding-left: 0.5rem;
+    }
+    /* Y axis container */
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      font-size: 0.75rem; /* text-xs */
+      font-weight: 400; /* font-normal */
+      color: black;
+      line-height: 1.2;
+      position: relative;
+      padding-right: 0.75rem; /* offset from vertical line on right */
+      text-align: right;
+      user-select: none;
+      min-width: 4.5rem; /* fixed width for alignment */
+    }
+    .y-axis span {
+      user-select: none;
+    }
+    /* Vertical axis line */
+    .y-axis::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #bfb94a;
+      z-index: 10;
+    }
+    /* Arrowhead on vertical axis */
+    .y-axis::before {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 8px solid #bfb94a;
+      z-index: 10;
+    }
+    /* Bars container */
+    .bars-container {
+      display: flex;
+      gap: 2rem; /* increased gap */
+      align-items: flex-end;
+      height: 100%;
+      position: relative;
+      padding-bottom: 1.5rem; /* space for labels */
+      flex-grow: 1;
+    }
+    /* Horizontal axis line */
+    .bars-container::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -0.75rem; /* align with vertical axis line */
+      right: 0;
+      height: 3px; /* thicker line */
+      background-color: #bfb94a;
+      border-top-right-radius: 0.25rem; /* rounded */
+      border-bottom-right-radius: 0.25rem;
+      z-index: 10;
+    }
+    /* Individual bar */
+    .bar {
+      width: 3rem; /* wider bars */
+      border-radius: 0.25rem; /* more rounded */
+      background-color: #bfb94a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s ease;
+      cursor: default;
+      position: relative;
+      z-index: 20;
+    }
+    .bar:hover {
+      background-color: #a9a43a;
+    }
+    /* Bar label */
+    .bar-label {
+      margin-top: 0.4rem; /* slightly more space */
+      font-size: 0.75rem; /* text-xs */
+      text-align: center;
+      user-select: none;
+      line-height: 1.2;
+      white-space: pre-line;
+      color: #000000cc;
+      font-weight: 600;
+      position: relative;
+      z-index: 20;
+    }
+    /* Title styling */
+    .chart-title {
+      margin-bottom: 3rem; /* more space above chart */
+      font-weight: 700;
+      font-size: 1.125rem;
+      text-align: center;
+      user-select: none;
+      color: #000;
+    }
+    /* Title with lines and dots */
+    .title-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      user-select: none;
+    }
+    .line-dot-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .line {
+      height: 1.5px;
+      width: 5rem;
+      background-color: #bfb94a;
+      border-radius: 9999px;
+    }
+    .dot {
+      width: 1rem;
+      height: 1rem;
+      background-color: #bfb94a;
+      border-radius: 9999px;
+    }
+  </style>
+ </head>
+ <body class="bg-white">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+   <!-- Title with lines and dots, properly spaced and aligned -->
+   <div class="mb-8">
+    <div class="title-container">
+     <div class="line-dot-group">
+      <div class="dot"></div>
+      <div class="line"></div>
+     </div>
+     <h1 class="text-xl font-bold text-black m-0">Data Statistik</h1>
+     <div class="line-dot-group">
+      <div class="line"></div>
+      <div class="dot"></div>
+     </div>
+    </div>
+   </div>
+   <!-- Top section with yellow background -->
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <!-- Left side: Jumlah Penduduk (enlarged) -->
+    <div
+      class="bg-[#d9d25a] rounded-tl-md rounded-bl-md p-7 flex flex-col justify-center"
+    >
+    
+     <div class="mb-6 flex items-center space-x-12">
+      <div>
+       <p class="text-lg font-normal mb-2 select-none">Jumlah Penduduk</p>
+       <p class="text-3xl font-bold select-none">
+        1.022 <span class="font-normal">jiwa</span>
+       </p>
+      </div>
+      <div class="flex flex-col space-y-4">
+       <div class="flex items-center space-x-4">
+        <div
+          class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center"
+        >
+         <img
+           alt="Male avatar with short black hair wearing yellow shirt and blue jacket"
+           class="w-10 h-10 rounded-full"
+           height="40"
+           src="https://storage.googleapis.com/a1aa/image/f551aafc-fb5c-48a1-ad56-861ba86bc0e6.jpg"
+           width="40"
+         />
+        </div>
+        <p class="text-base font-normal select-none">
+         Laki-laki <span class="font-bold">512</span> jiwa
+        </p>
+       </div>
+       <div class="flex items-center space-x-4">
+        <div
+          class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center"
+        >
+         <img
+           alt="Female avatar with red hair wearing white shirt"
+           class="w-10 h-10 rounded-full"
+           height="40"
+           src="https://storage.googleapis.com/a1aa/image/ac9739ee-5546-4823-9d27-58972704ca56.jpg"
+           width="40"
+         />
+        </div>
+        <p class="text-base font-normal select-none">
+         Perempuan <span class="font-bold">510</span> jiwa
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Right side: Bar chart with axes -->
+     <img src="D:\Faris\Downloads\img.jpg" />
+  
+      
+     </div>
+    </div>
+   </div>
+   <!-- Bottom section with two columns -->
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Left side: Tingkat Pendidikan -->
+    <div class="bg-white rounded-bl-md rounded-tl-md p-6">
+     <p class="font-bold text-base mb-6 select-none text-center">
+      Tingkat Pendidikan
+     </p>
+     <div
+       class="grid grid-cols-2 gap-x-12 gap-y-6 text-sm font-normal text-black select-none"
+     >
+      <div>
+       <p class="mb-1">Tidak Tamat SD</p>
+       <p class="bg-[#f0e7b3] rounded px-2 py-1 inline-block font-normal">
+        94 <i>jiwa</i>
+       </p>
+      </div>
+      <div>
+       <p class="mb-1">Tamat SMA Sederajat</p>
+       <p class="bg-[#f0e7b3] rounded px-2 py-1 inline-block font-normal">
+        306 <i>jiwa</i>
+       </p>
+      </div>
+      <div>
+       <p class="mb-1">Tamat SD</p>
+       <p class="bg-[#f0e7b3] rounded px-2 py-1 inline-block font-normal">
+        205 <i>jiwa</i>
+       </p>
+      </div>
+      <div>
+       <p class="mb-1">Tamat Akademi/PT</p>
+       <p class="bg-[#f0e7b3] rounded px-2 py-1 inline-block font-normal">
+        98 <i>jiwa</i>
+       </p>
+      </div>
+      <div class="col-span-2">
+       <p class="mb-1">Tamat SMP</p>
+       <p class="bg-[#f0e7b3] rounded px-2 py-1 inline-block font-normal">
+        177 <i>jiwa</i>
+       </p>
+      </div>
+     </div>
+    </div>
+    <!-- Right side: Mata Pencaharian Penduduk -->
+    <div class="bg-[#d9d25a] rounded-tr-md rounded-br-md p-6">
+     <p class="text-lg font-bold mb-6 select-none text-center">
+      Mata Pencaharian Penduduk
+     </p>
+     <div class="flex flex-wrap justify-between gap-y-6">
+      <div class="flex flex-col items-center w-20 text-center">
+       <div
+         class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center mb-2"
+       >
+        <img
+          alt="Icon of rice plant representing Pertanian"
+          class="w-8 h-8"
+          height="40"
+          src="https://storage.googleapis.com/a1aa/image/30a21f32-2538-4b95-7a00-c52e79078525.jpg"
+          width="40"
+        />
+       </div>
+       <p class="font-normal text-sm select-none">Pertanian</p>
+       <p class="font-bold select-none">
+        475 <span class="font-normal">jiwa</span>
+       </p>
+      </div>
+      <div class="flex flex-col items-center w-20 text-center">
+       <div
+         class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center mb-2"
+       >
+        <img
+          alt="Icon of market stall representing Perdagangan"
+          class="w-8 h-8"
+          height="40"
+          src="https://storage.googleapis.com/a1aa/image/c862c5b0-87b8-42e0-a057-6f0b0a74c84e.jpg"
+          width="40"
+        />
+       </div>
+       <p class="font-normal text-sm select-none">Perdagangan</p>
+       <p class="font-bold select-none">
+        34 <span class="font-normal">jiwa</span>
+       </p>
+      </div>
+      <div class="flex flex-col items-center w-20 text-center">
+       <div
+         class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center mb-2"
+       >
+        <img
+          alt="Icon of factory building representing Industri"
+          class="w-8 h-8"
+          height="40"
+          src="https://storage.googleapis.com/a1aa/image/c5748d44-c373-443c-3276-f2f82a8e6e80.jpg"
+          width="40"
+        />
+       </div>
+       <p class="font-normal text-sm select-none">Industri</p>
+       <p class="font-bold select-none">
+        3 <span class="font-normal">jiwa</span>
+       </p>
+      </div>
+      <div class="flex flex-col items-center w-20 text-center">
+       <div
+         class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center mb-2"
+       >
+        <img
+          alt="Icon of man in suit representing PNS"
+          class="w-8 h-8"
+          height="40"
+          src="https://storage.googleapis.com/a1aa/image/86ecc90f-58a4-412a-11d2-deb357eec9bb.jpg"
+          width="40"
+        />
+       </div>
+       <p class="font-normal text-sm select-none">PNS</p>
+       <p class="font-bold select-none">
+        35 <span class="font-normal">jiwa</span>
+       </p>
+      </div>
+      <div class="flex flex-col items-center w-20 text-center">
+       <div
+         class="w-12 h-12 rounded-full bg-[#1ca9c9] flex items-center justify-center mb-2"
+       >
+        <img
+          alt="Icon of clock representing Honorer"
+          class="w-8 h-8"
+          height="40"
+          src="https://storage.googleapis.com/a1aa/image/9389dfd1-841b-4d0c-c930-994aba534d6c.jpg"
+          width="40"
+        />
+       </div>
+       <p class="font-normal text-sm select-none">Honorer</p>
+       <p class="font-bold select-none">
+        15 <span class="font-normal">jiwa</span>
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </body>
+</html>
+
+
+
+
